@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposit </title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background-color: rgb(14, 61, 33);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    nav {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        padding: 10px;
+        width: 100%;
+        height: auto;
+        color: rgb(255, 255, 255);
+        margin-top: 8px;
+    }
+
+    ol {
+        list-style: none;
+        text-decoration: none;
+        display: flex;
+        gap: 40px;
+    }
+
+    ol a {
+        text-decoration: none;
+        color: rgb(255, 255, 255);
+    }
+
+    ol a:hover {
+        color: rgb(230, 202, 45);
+        font-size: 20px;
+    }
+
+    .left a {
+        text-decoration: none;
+        color: rgb(255, 255, 255);
+    }
+
+    .left a:hover {
+        color: rgb(230, 202, 45);
+        font-size: 20px;
+    }
+
+    .menu-toggle {
+        display: none;
+        font-size: 26px;
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+        flex-direction: column;
+    }
+
+    @media (max-width: 768px) {
+        .menu-toggle {
+            display: block;
+
+        }
+
+        .right,
+        .left {
+            display: none;
+        }
+
+        .right.active {
+            display: block;
+        }
+    }
+
+    .bank-box {
+        background: rgba(255, 255, 255, 0.075);
+        padding: 25px;
+        max-width: 60%;
+        height: 31rem;
+        margin: 4rem auto;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .bank-box h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: white;
+    }
+     
+    .bank-box p {
+        font-size: 1rem;
+        margin-bottom: 10px;
+        color: white;
+    }
+
+    .bank-box input {
+        width: 100%;
+        height: 4rem;
+        font-size: 1rem;
+        padding: 15px;
+        margin: 8px 0;
+    }
+
+    .bank-box button {
+        width: 100%;
+        height: 4rem;
+        padding: 15px;
+        margin: 8px 0;
+        background: rgb(230, 202, 45);
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+    }
+
+    .bank-box button:hover {
+        background: transparent;
+        border: solid white;
+    }
+
+
+    #result {
+        margin-top: 15px;
+        font-weight: bold;
+    }
+</style>
+
+<body>
+    <button class="menu-toggle">☰</button>
+    <nav>
+        <div class="left">
+            <a href="atm.html">
+                <h2 style="font-family: cursive; font-size: 25px; display: flex; align-items: center; gap: 8px;">
+                    <img src="https://png.pngtree.com/png-vector/20190225/ourmid/pngtree-concept-banking-logo-png-image_712961.jpg"
+                        style="width: 30px; height: auto;">
+                    National Bank
+                </h2>
+            </a>
+        </div>
+        <div class="right">
+            <ol>
+                <a href="atm.html">
+                    <li>HOME</li>
+                </a>
+                <a href="#">
+                    <li>ABOUT</li>
+                </a>
+                <a href="contact.html">
+                    <li>CONTACT US</li>
+                </a>
+            </ol>
+        </div>
+    </nav>
+
+    <div class="bank-box">
+        <h2>National Bank</h2>
+        <p>Deposite money in your account </p>
+
+        <input type="text" id="account" placeholder="Account Number">
+        <input type="password" id="pin" placeholder="PIN">
+        <input type="number" id="amount" placeholder="Deposit Amount">
+
+        <button onclick="deposit()">Deposit</button>
+
+        <p id="result"></p>
+    </div>
+    <script>
+          const toggleBtn = document.querySelector('.menu-toggle');
+        const menu = document.querySelector('.right');
+
+        toggleBtn.addEventListener('click', () => {
+            menu.classList.toggle('active');
+        });
+
+        
+        const accounts = {
+            "123456": { pin: "1111", balance: 25000 },
+            "678910": { pin: "2222", balance: 78000 },
+            "555555": { pin: "3333", balance: 12000 }
+        };
+
+        function deposit() {
+            const accNo = document.getElementById("account").value;
+            const pin = document.getElementById("pin").value;
+            const amount = Number(document.getElementById("amount").value);
+            const result = document.getElementById("result");
+
+            if (!accounts[accNo]) {
+                result.style.color = "lightgreen";
+                result.textContent = "Account not found";
+                return;
+            }
+
+            if (accounts[accNo].pin !== pin) {
+                result.style.color = "lightgreen";
+                result.textContent = "Incorrect PIN";
+                return;
+            }
+
+            if (amount <= 0) {
+                result.style.color = "lightgreen";
+                result.textContent = "Enter a valid deposit amount";
+                return;
+            }
+
+
+            accounts[accNo].balance += amount;
+
+            result.style.color = "white";
+            result.textContent ="Deposit successful! New balance: $" +
+                accounts[accNo].balance;
+        }
+
+    </script>
+</body>
+
+</html>
